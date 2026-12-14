@@ -21,6 +21,17 @@ back in the others. How each radio is wired for this is in the [Radio reference]
 Open **Codeplug Editor** in the site's menu. It reads and writes the radio from the browser. Nothing is sent to a
 server: files, the codeplug and your RadioID API key stay on your computer.
 
+### Offline on Windows
+
+The Windows offline programmer contains the editor and starts a server on your computer. Install the offline programmer
+package, then open **RadioFoundry Offline Programmer** from the Start menu. Open Chrome or Microsoft Edge and go to
+`http://localhost:8000/`. Keep the server window open while you edit or program a radio; close it when you are done.
+If port 8000 is in use, stop the other server first.
+
+Reading and writing a radio and editing local files do not need an internet connection. RadioID downloads and links
+to the online site do. The offline package does not check for firmware updates. Install a newer package to get editor
+updates. The installed editor keeps its own browser draft; it does not share the online site's draft.
+
 ### Reading and writing the radio
 
 1. Turn the radio on with RadioFoundry running and connect it: the USB cable on a radio with USB, otherwise the

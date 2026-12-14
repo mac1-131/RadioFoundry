@@ -8,7 +8,8 @@ way to edit a codeplug ([Programming the radio](../user/04-programming.md)); thi
 `site/templates/codeplug.html` and `site/static/js/editor/` make the page (`codeplug/index.html`).
 `site/static/js/codeplug/` holds what doesn't depend on the page, so the Tools page, the flasher and the tests can
 use it too. Both are plain ES modules that also run in Node. The user's view is in
-[Programming the radio](../user/04-programming.md#the-codeplug-editor).
+[Programming the radio](../user/04-programming.md#the-codeplug-editor). The Windows offline package reuses these
+modules and the generated pages ([building the package](website.md#windows-offline-programmer)).
 
 | Module | Does |
 |---|---|

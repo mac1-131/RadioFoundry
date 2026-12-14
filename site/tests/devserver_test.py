@@ -12,7 +12,7 @@ import unittest
 from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from rfoundrysite import cache, devserver  # noqa: E402
+from rfoundrysite import cache, devserver, docs, repo  # noqa: E402
 
 # a stand-in for build.py: writes <out>/page, then exits with the given code
 FAKE = ("import os, sys; out = sys.argv[sys.argv.index('--out') + 1]; os.makedirs(out); "
@@ -23,6 +23,16 @@ def put(path, text):
 	os.makedirs(os.path.dirname(path), exist_ok=True)
 	with open(path, "w") as f:
 		f.write(text)
+
+
+class DocsPaths(unittest.TestCase):
+	def test_collected_paths_are_repository_relative(self):
+		with tempfile.TemporaryDirectory() as root:
+			put(os.path.join(root, "docs", "user", "guide.md"), "# Guide\n")
+			with mock.patch.object(repo, "ROOT", root):
+				pages = docs.Docs._collect(None)
+			self.assertEqual(pages[0]["src"], "docs/user/guide.md")
+			self.assertEqual(pages[0]["out"], "docs/user/guide.html")
 
 
 class Snapshot(unittest.TestCase):

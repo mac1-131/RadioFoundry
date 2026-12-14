@@ -18,6 +18,24 @@ site/tests/run.sh                           # the flasher's and the editor's tes
 
 Use `--serve` to test the Satellite TLE Update page locally. A plain static server cannot provide its `/api/amsat-tle` proxy.
 
+### Windows offline programmer
+
+Build the site first with the usual site prerequisites, Git for Windows and GNU make. On Windows, use Git Bash and set
+`RFOUNDRY_PYTHON` to Python 3.11 or newer. Then build the installer in Windows with Python and Inno Setup 6:
+
+```powershell
+python tools\offline-programmer\package.py --site build\site --iscc "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+```
+
+The installer is written to `build/offline-installer/`. The package contains the generated editor pages, their
+JavaScript imports, styles, radio registry and Tom Select, not the site, firmware or build tools. It includes a small
+.NET Framework server, so the installed package needs neither Python nor Inno Setup. The server binds to localhost on
+port 8000; the editor talks directly to the radio through the browser. RadioID downloads and external links still need
+internet access. Error reporting and firmware update offers are disabled in this package. Build a new package to update
+the editor and its radio registry. The [package specification](../spec/offline-programmer.md) describes its behavior.
+`python site/tests/offline_programmer_test.py` tests the asset selection and, on Windows, the server and port conflict
+handling.
+
 The generator needs two Python packages, markdown-it-py and resvg_py (`pip install -r site/requirements.txt`, or prefix the
 command with `uv run --no-project --with-requirements site/requirements.txt`). The pages need no build step and no
 npm packages: plain HTML, CSS and ES modules. The one outside library, Tom Select (the editor's searchable lists), is
