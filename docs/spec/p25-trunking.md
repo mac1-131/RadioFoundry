@@ -95,9 +95,10 @@ opcode of the request it answers.
 
 Not decoded, counted by opcode in the view and skipped: every other opcode of the standard table; any block with a
 MFID other than `0x00` or `0x01` (a manufacturer's own message, whatever its opcode); any protected block (its
-arguments are encrypted). A multi-block trunking packet's header is recognized (format `0x15` or `0x17`, service
-access point 61 or 63) and its opcode kept in the view. One-block outbound AMBTC (`0x17`) network status (`0x3B`)
-and RFSS status (`0x3A`) bodies are decoded for standard MFIDs. Header CRC-16 and body CRC-32 must both pass.
+arguments are encrypted). This includes MFID `0x90` TSBKs, which cannot trigger a voice grant through this parser.
+A multi-block trunking packet's header is recognized (format `0x15` or `0x17`, service access point 61 or 63) and
+its opcode kept in the view. One-block outbound AMBTC (`0x17`) network status (`0x3B`) and RFSS status (`0x3A`)
+bodies are decoded for standard MFIDs. Header CRC-16 and body CRC-32 must both pass.
 Their receive fields enter the same identity checks as TSBK status; configured NAC, system ID and WACN still apply.
 Other multi-block bodies remain unsupported. The layouts follow figures 5 and 6 of Aeroflex's
 [Understanding Advanced P25 Control Channel Functions](https://www.viavisolutions.com/en-us/literature/understanding-advanced-p25-control-channel-functions-discontinued-application-notes-en.pdf).
